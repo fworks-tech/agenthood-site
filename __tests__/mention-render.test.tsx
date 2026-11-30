@@ -61,4 +61,15 @@ describe('inline @mentions render as distinct pills', () => {
     )
     expect(container.querySelector('[data-mention]')).toBeNull()
   })
+
+  it('pills mentions after punctuation and keeps original case', () => {
+    const { container } = render(
+      <MessageBubble message={{ id: 'm4', role: 'assistant', content: '(@User?) ping @the-Builder!' }} />,
+      { wrapper },
+    )
+    const pills = container.querySelectorAll('[data-mention]')
+    expect(pills).toHaveLength(2)
+    expect(pills[0].textContent).toBe('@User')
+    expect(pills[1].textContent).toBe('@the-Builder')
+  })
 })

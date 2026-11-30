@@ -5,10 +5,12 @@ import { Children, cloneElement, isValidElement } from "react";
 // (see system-prompt.ts); members are `@the-xxx` / `@xxx`. Rendered as a
 // distinct pill so a mention reads as actionable, not plain prose.
 //
-// Matches parseMentions + mentionsUser rules: `@` must NOT follow a word
-// char, dot, or hyphen (kills foo@bar.com, obj.@user.route), and must NOT
-// be followed by `.<word>` / `-<word>` (kills @user.route).
-const PATTERN = String.raw`(?<![\w.-])@((?:the-[a-z0-9-]+|user|[a-z][a-z0-9-]*))\b(?!\.\w|-\w)`;
+// Matches parseMentions + mentionsUser rules: `@` must start the text or
+// follow whitespace/punctuation — never a word char, dot, or hyphen (kills
+// foo@bar.com, obj.@user.route) — and must NOT be followed by `.<word>` /
+// `-<word>` (kills @user.route). Prefix-consumption instead of lookbehind:
+// same style as parseMentions, works on older browsers.
+const PATTERN = String.raw`(^|[\s(>"'])@((?:the-[a-z0-9-]+|user|[a-z][a-z0-9-]*))\b(?!\.\w|-\w)`;
 
 function isUserToken(token: string): boolean {
   return token.toLowerCase() === "user";
@@ -16,14 +18,17 @@ function isUserToken(token: string): boolean {
 
 export function MentionPill({ token, label }: { token: string; label: string }) {
   const user = isUserToken(token);
+  // Unconditional light text: every surface these pills sit on is dark —
+  // assistant bubbles are fixed zinc-9, user bubbles an indigo gradient —
+  // same precedent as agentAccent's text-amber-200 / text-indigo-200.
   return (
     <span
       data-mention={token.toLowerCase()}
       title={user ? "Mentioned you" : `Mentioned @${token}`}
       className={
         user
-          ? "whitespace-nowrap rounded bg-amber-500/15 px-1 py-px font-semibold text-amber-700 ring-1 ring-amber-500/40 dark:text-amber-200"
-          : "whitespace-nowrap rounded bg-indigo-500/15 px-1 py-px font-semibold text-indigo-700 ring-1 ring-indigo-500/40 dark:text-indigo-200"
+          ? "whitespace-nowrap rounded bg-amber-500/15 px-1 py-px font-semibold text-amber-200 ring-1 ring-amber-500/40"
+          : "whitespace-nowrap rounded bg-indigo-500/15 px-1 py-px font-semibold text-indigo-200 ring-1 ring-indigo-500/40"
       }
     >
       {label}
@@ -38,8 +43,10 @@ export function renderTextWithMentions(text: string): ReactNode[] {
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    out.push(<MentionPill key={out.length} token={m[1]} label={m[0]} />);
+    const prefix = m[1];
+    const at = m.index + prefix.length;
+    if (at > last) out.push(text.slice(last, at));
+    out.push(<MentionPill key={out.length} token={m[2]} label={m[0].slice(prefix.length)} />);
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
