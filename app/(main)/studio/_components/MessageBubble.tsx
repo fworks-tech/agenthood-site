@@ -11,6 +11,7 @@ import { STORAGE_KEYS } from "../_lib/constants";
 import { childrenToString } from "../../../_lib/react-children";
 import { isAbsoluteUrl, isSafeHref } from "../../../_lib/markdown-links.mjs";
 import ActivityStatus, { chatStatusLabel } from "./ActivityStatus";
+import { renderTextWithMentions, renderChildrenWithMentions } from "../_lib/mention-render";
 
 function loadFeedback(): Record<string, "up" | "down"> {
   if (typeof window === "undefined") return {};
@@ -63,7 +64,7 @@ export default function MessageBubble({ message, isStreaming, conversationId, on
       <div className="flex justify-end">
         <Paper bg="zinc.8" px="xl" py={10} className="max-w-[85%] md:max-w-[75%]">
           <Text c="zinc.1" size="sm" className="break-words whitespace-pre-wrap leading-relaxed">
-            {message.content}
+            {renderTextWithMentions(message.content)}
           </Text>
         </Paper>
       </div>
@@ -103,6 +104,8 @@ export default function MessageBubble({ message, isStreaming, conversationId, on
   }
 
   const mdComponents: Components = {
+    p: ({ children }) => <p>{renderChildrenWithMentions(children)}</p>,
+    li: ({ children }) => <li>{renderChildrenWithMentions(children)}</li>,
     a: ({ children, href }) => {
       if (!href) {
         return <span>{children}</span>;
