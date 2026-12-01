@@ -10,6 +10,7 @@ import type { WorkspaceStatus } from '../../_types/workspace'
 import { getAgentById } from '../../_data/agents'
 import { collapseIntermediates } from '../../_lib/workspace-polish'
 import ActivityStatus from '../../_components/ActivityStatus'
+import { renderChildrenWithMentions } from '../../_lib/mention-render'
 
 interface Props {
   messages: WorkspaceMessage[]
@@ -97,7 +98,7 @@ export default function WorkspaceChatArea({ messages, statusMap, onReact, onRepl
             </div>
           ) : m.memberId === 'command' ? (
             <div className="mx-auto max-w-2xl rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 px-4 py-2 text-center text-xs leading-relaxed text-zinc-500">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: ({ children }) => <p>{renderChildrenWithMentions(children)}</p> }}>{m.content}</ReactMarkdown>
             </div>
           ) : (
             <WorkspaceTurnCard

@@ -14,6 +14,7 @@ import { STORAGE_KEYS } from '../../_lib/constants'
 import { childrenToString } from '../../../../_lib/react-children'
 import { isAbsoluteUrl, isSafeHref } from '../../../../_lib/markdown-links.mjs'
 import { isThinkingOnly, isUsefulPolished, toPolished } from '../../_lib/workspace-polish'
+import { renderTextWithMentions, renderChildrenWithMentions } from '../../_lib/mention-render'
 import type { WorkspaceToolCall } from '../../_hooks/useWorkspace'
 import ActivityStatus, { chatStatusLabel } from '../../_components/ActivityStatus'
 
@@ -200,7 +201,7 @@ export default function WorkspaceTurnCard({ memberId, content, turnIndex, toolCa
       <div className="flex flex-col items-end gap-1">
         <span className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">You</span>
         <div className="msg-in max-w-[80%] rounded-2xl rounded-br-md bg-gradient-to-br from-indigo-500 to-indigo-700 px-4 py-2.5 text-sm leading-relaxed text-white shadow-lg shadow-indigo-950/30">
-          <span className="break-words whitespace-pre-wrap">{content}</span>
+          <span className="break-words whitespace-pre-wrap">{renderTextWithMentions(content)}</span>
         </div>
         <ReactionRow reactions={reactions} onReact={onReact} align="end" />
       </div>
@@ -212,6 +213,8 @@ export default function WorkspaceTurnCard({ memberId, content, turnIndex, toolCa
   const showThinking = thinkingOnly || (!polished && !content)
 
   const mdComponents: Components = {
+    p: ({ children }) => <p>{renderChildrenWithMentions(children)}</p>,
+    li: ({ children }) => <li>{renderChildrenWithMentions(children)}</li>,
     // code_execution results showed 120+ char lines overflowing the Paper;
     // CodeHighlight wraps long lines and collapses tall blocks to keep threads scannable
     pre: ({ children }) => (
