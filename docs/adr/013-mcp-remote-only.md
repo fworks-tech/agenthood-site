@@ -63,6 +63,10 @@ Vercel serverless has read-only `/var/task` and no process spawn. The public
   otherwise, corpus untouched); `MCP_DOCS_URL` self-hosts at
   `https://<app>/api/mcp/docs`. Local dev stays fail-closed by design
   (client requires https, localhost http is skipped).
+- Rate-limited in middleware (120/min, `ratelimit:mcp`, same budget as
+  `/api/studio/workspaces`; per-egress-IP, shared across the Vercel
+  deploy); no origin-protection by design (Studio calls server-to-server,
+  no Origin header) — the bearer is the gate (#377, #378).
 - Logs carry names + outcome only (no args/results), same as the client
   audit rule. No `connect-src` CSP change: execution is server-side.
 
