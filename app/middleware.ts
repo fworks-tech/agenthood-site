@@ -76,9 +76,10 @@ const RATE_LIMITS: RateLimits = {
   "/api/studio/feedback": { max: 60, windowMs: 60_000 },
   "/api/news/comments": { max: 30, windowMs: 60_000 },
   // Bearer-gated MCP docs server (server-to-server + dashboard use). Budget is
-  // per egress IP (shared across Vercel deploy), so keep it at workspaces level;
-  // each hit is a cheap fs read. No origin protection by design — the Studio
-  // client calls it without an Origin header, bearer is the gate.
+  // per egress IP (shared across Vercel deploy), so keep at 120/min (same as
+  // /api/studio/workspaces); each hit is a cheap fs read. No origin protection
+  // by design — the Studio client calls it without an Origin header, bearer is
+  // the gate.
   "/api/mcp": { max: 120, windowMs: 60_000 },
 };
 

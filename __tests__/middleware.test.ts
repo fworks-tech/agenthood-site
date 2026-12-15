@@ -305,6 +305,8 @@ describe("middleware in-memory rate limiting", () => {
     const throttled = await callMiddleware(makeRequest("/api/mcp/docs"));
     expect(throttled.status).toBe(429);
     expect((await throttled.json()).code).toBe("RATE_LIMITED");
+    expect(throttled.headers.get("Retry-After")).toBeTruthy();
+    expect(throttled.headers.get("RateLimit-Remaining")).toBe("0");
 
     const agents = await callMiddleware(makeRequest("/api/studio/agents"));
     expect(agents.status).toBe(200);
