@@ -88,9 +88,10 @@ test.describe("Playground — Responsive Layout", () => {
     const backdrop = page.locator(".fixed.inset-0.bg-black\\/50");
     await expect(backdrop).toBeHidden();
 
-    const configBtn = page.locator("div.fixed.bottom-0.left-0.right-0 button").filter({ hasText: "Config" }).last();
+    const configBtn = page.getByRole("button", { name: "Config", exact: true });
+    await expect(configBtn).toBeVisible();
     await configBtn.click();
-    await expect(page.locator("text=Agent Configuration")).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText("Agent Configuration")).toBeVisible({ timeout: 10000 });
   });
 
   test("mobile agent selector visible when no agent selected", async ({ page, clearStorage }) => {
