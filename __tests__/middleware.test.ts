@@ -297,8 +297,8 @@ describe("middleware in-memory rate limiting", () => {
     expect(throttled.status).toBe(429);
   });
 
-  it("throttles the MCP docs route at 60/min in its own bucket", async () => {
-    for (let i = 0; i < 60; i += 1) {
+  it("throttles the MCP docs route at 120/min in its own bucket", async () => {
+    for (let i = 0; i < 120; i += 1) {
       const res = await callMiddleware(makeRequest("/api/mcp/docs"));
       expect(res.status).not.toBe(429);
     }
@@ -405,13 +405,13 @@ describe("middleware Upstash rate limiting", () => {
     expect(mcp).toBeDefined();
     mcp!.limit.mockResolvedValueOnce({
       success: true,
-      limit: 60,
-      remaining: 59,
+      limit: 120,
+      remaining: 119,
       reset: Date.now() + 60_000,
     });
     const res = await middleware(makeRequest("/api/mcp/docs"));
     expect(res.status).toBe(200);
-    expect(res.headers.get("RateLimit-Limit")).toBe("60");
+    expect(res.headers.get("RateLimit-Limit")).toBe("120");
     expect(mcp!.limit).toHaveBeenCalledTimes(1);
     expect(chat!.limit).not.toHaveBeenCalled();
   });
