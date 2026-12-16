@@ -42,7 +42,7 @@ const categories = [
 const features = [
   { icon: IconUsers, label: `${agents.length} agents`, desc: "architect, reviewer, tester, and more", color: "text-emerald-400", tip: `All ${agents.length} Society members available with their full system prompts from SKILL.md.` },
   { icon: IconCloud, label: "Zero setup", desc: "In Studio: preconfigured OpenCode Zen model, no API key needed", color: "text-sky-400", tip: "Every member runs on the same pinned OpenCode Zen model. Nothing to configure before your first message." },
-  { icon: IconServer, label: "Live streaming", desc: "responses stream as they arrive, tool turns included", color: "text-cyan-400", tip: "Responses stream progressively for instant feedback; tool-enabled turns stream once each tool step completes." },
+  { icon: IconServer, label: "Live streaming", desc: "responses stream as they arrive; tool events stream live during tool turns", color: "text-cyan-400", tip: "Responses stream progressively for instant feedback. In tool-enabled turns, tool events appear as they run, but the reply text arrives once the tool loop completes." },
   { icon: IconKey, label: "Web fetch", desc: "In Studio: point an agent at a GitHub URL", color: "text-amber-400", tip: "Web fetch is on by default, restricted to GitHub hosts. Hand an agent a repo URL and it reads the code." },
 ];
 
