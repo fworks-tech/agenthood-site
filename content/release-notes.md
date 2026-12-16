@@ -5,6 +5,55 @@
 
 ---
 
+## v4.6.0: December 15, 2026
+
+### 🐛 Bug Fixes
+
+- **Npm:** declare @opencode/plugin as optional peer (#1191)
+
+### ✨ Features
+
+- **Llm:** remove built-in provider preference (#1205)
+
+### 🔹 Dependencies
+
+- bump @anthropic-ai/sdk from 1.17.0 to 1.18.0 (#1198) (a06cd99)
+- bump the minor-patch group with 7 updates (#1197) (690ef5d)
+- sync OpenCode model catalog (#1199) (30bd7b0)
+- bump the minor-patch group across 1 directory with 11 updates (#1194) (253b302)
+- bump @anthropic-ai/sdk from 1.14.0 to 1.17.0 (#1195) (9570d99)
+- bump actions/setup-node from 7.1.0 to 7.2.0 (#1193) (57aa143)
+- sync OpenCode model catalog (#1196) (d780d59)
+
+---
+
+## v4.5.1: December 4, 2026
+
+### 🐛 Bug Fixes
+
+- **Input:** bound remote and MCP input sizes (#1187), refs #1186
+
+---
+
+## v4.5.0: November 24, 2026
+
+### 🐛 Bug Fixes
+
+- **Tests:** cast readdirSync mock to satisfy typecheck (#1156)
+- **Trace:** guard printMcp against malformed decision files (#1155)
+
+### ✨ Features
+
+- **Mcp:** add a stdio client with per-member scope for host-declared servers (#1144)
+- **Mcp:** cache tool lists per server (ADR-050) (#1174)
+- **Mcp:** http transport for host-declared servers (#1172)
+- **Mcp:** per-server env for stdio servers (#1170)
+- **Mcp:** per-server readOnly grants for restricted members (#1171)
+- **Mcp:** remote auth via env-substituted headers (#1173)
+- **Trace:** show mcp servers, grants and invocations (#1148)
+
+---
+
 ## v4.4.0: November 19, 2026
 
 ### 🐛 Bug Fixes

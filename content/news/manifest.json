@@ -1,6 +1,16 @@
 [
   {
     "slug": [
+      "whats-new-2026-12-16"
+    ],
+    "path": "news/whats-new-2026-12-16.md",
+    "title": "Agenthood v4.6.0: No Built-in Provider Preference",
+    "date": "2026-12-16",
+    "author": "Agenthood Team",
+    "summary": "Agenthood v4.6.0 removes the built-in provider preference so your configured provider order decides, declares @opencode/plugin as an optional peer, and syncs the OpenCode model catalog."
+  },
+  {
+    "slug": [
       "whats-new-2026-12-05"
     ],
     "path": "news/whats-new-2026-12-05.md",
