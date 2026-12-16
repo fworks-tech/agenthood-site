@@ -20,7 +20,7 @@ const geistSans = Geist({
 const SITE_URL = "https://agenthood.flabs.tech";
 const TITLE = "Agenthood — A full AI engineering team that earns every merge";
 const DESCRIPTION =
-  `A ${agents.length}-member AI society — planners, builders, reviewers, auditors — that runs your whole software lifecycle. Hand them a task or run them autonomously. 7 LLM providers, any runtime, every decision auditable.`;
+  `A ${agents.length}-member AI society — planners, builders, reviewers, auditors — that runs your whole software lifecycle. Hand them a task or run them autonomously. 7 LLM providers, any runtime, no built-in provider default, every decision auditable.`;
 
 export const viewport: Viewport = {
   width: "device-width",

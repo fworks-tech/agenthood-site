@@ -104,11 +104,12 @@ export default function StudioHubPage() {
               </div>
               <div className="flex items-center gap-1 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
                 Server-side routing
-                <HelpTip text="Requests go through the LLMRouter with automatic failover. Rate limited and logged." />
+                <HelpTip text="Requests are served by server-side OpenCode Zen routing, with a single retry on transient server errors. Rate limited and logged." />
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
-                Every request goes through the agenthood LLMRouter with automatic failover.
-                Rate limited, validated, and logged server-side — no API key or setup required.
+                Every request goes through server-side OpenCode Zen routing, with a single
+                retry on transient server errors. Rate limited, validated, and logged
+                server-side — no API key or setup required.
               </p>
             </div>
           </FadeIn>
