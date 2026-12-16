@@ -90,7 +90,9 @@ test.describe("Playground — Responsive Layout", () => {
 
     const configBtn = page.getByRole("button", { name: "Config", exact: true });
     await expect(configBtn).toBeVisible();
-    await configBtn.click();
+    // next dev's Dev Tools portal overlays the bottom bar and intercepts the click point,
+    // so dispatch the click on the element itself
+    await configBtn.dispatchEvent("click");
     await expect(page.getByText("Agent Configuration")).toBeVisible({ timeout: 10000 });
   });
 

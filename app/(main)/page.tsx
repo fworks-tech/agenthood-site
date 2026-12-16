@@ -41,14 +41,14 @@ const categories = [
 
 const features = [
   { icon: IconUsers, label: `${agents.length} agents`, desc: "architect, reviewer, tester, and more", color: "text-emerald-400", tip: `All ${agents.length} Society members available with their full system prompts from SKILL.md.` },
-  { icon: IconCloud, label: "Zero setup", desc: "preconfigured OpenCode Zen model, no API key needed", color: "text-sky-400", tip: "Every member runs on the same pinned OpenCode Zen model. Nothing to configure before your first message." },
-  { icon: IconServer, label: "SSE streaming", desc: "real-time token-by-token responses", color: "text-cyan-400", tip: "Responses stream progressively via Server-Sent Events for instant feedback." },
-  { icon: IconKey, label: "Web fetch", desc: "point an agent at a GitHub URL", color: "text-amber-400", tip: "Web fetch is on by default, restricted to GitHub hosts. Hand an agent a repo URL and it reads the code." },
+  { icon: IconCloud, label: "Zero setup", desc: "In Studio: preconfigured OpenCode Zen model, no API key needed", color: "text-sky-400", tip: "Every member runs on the same pinned OpenCode Zen model. Nothing to configure before your first message." },
+  { icon: IconServer, label: "Live streaming", desc: "responses stream as they arrive; tool events stream live during tool turns", color: "text-cyan-400", tip: "Responses stream progressively for instant feedback. In tool-enabled turns, tool events appear as they run, but the reply text arrives once the tool loop completes." },
+  { icon: IconKey, label: "Web fetch", desc: "In Studio: point an agent at a GitHub URL", color: "text-amber-400", tip: "Web fetch is on by default, restricted to GitHub hosts. Hand an agent a repo URL and it reads the code." },
 ];
 
 const steps = [
-  { step: "01", title: "Install the Society", body: "npm install agenthood && npx agenthood init — interactive setup, hooks, and conventions in ~2 minutes." },
-  { step: "02", title: "Load into your runtime", body: "Skill files install automatically. Or run members autonomously: agenthood run the-scribe \"write a commit message\"." },
+  { step: "01", title: "Install the Society", body: "npm install --save-dev agenthood && npx agenthood init — interactive setup, hooks, and conventions in ~2 minutes." },
+  { step: "02", title: "Load into your runtime", body: "Skill files install automatically. Or run members autonomously: agenthood run scribe \"write a commit message\"." },
   { step: "03", title: "Invoke any agent", body: "Ask the Reviewer to check your PR. Ask the Auditor to scan your auth flow. They know their role." },
 ];
 
@@ -69,7 +69,8 @@ export default function Home() {
         <Text className="text-base sm:text-xl text-zinc-400 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
           A {agents.length}-member AI society — planners, builders, reviewers, auditors. Hand
           them a task or run them autonomously across your entire software lifecycle. 7 LLM
-          providers, any runtime. Every decision auditable.
+          providers, any runtime — no built-in default: your configured order decides. Every
+          decision auditable.
         </Text>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
@@ -107,7 +108,7 @@ export default function Home() {
               <div className="text-3xl font-semibold text-white">Any</div>
               <div className="text-sm text-zinc-500 mt-1">Agent runtime</div>
             </div>
-            <HelpTip text="Works with Claude Code, Copilot, Gemini CLI, OpenCode, or any skill-file runtime." side="right" />
+            <HelpTip text="Works with Claude Code, Copilot, Gemini CLI, Cursor, OpenCode, or any skill-file runtime." side="right" />
           </div>
           <div className="flex items-center justify-center gap-1 px-6">
             <div>
@@ -221,6 +222,7 @@ export default function Home() {
             Load one or all of them into Claude Code, Copilot, Gemini CLI, or any runtime that supports skill files.
             Or run them autonomously via the TypeScript CLI, and compose your own members and multi-step
             workflows in <code className="bg-zinc-800/70 text-zinc-300 px-1.5 py-0.5 rounded-md text-sm border border-zinc-700/50 font-mono">chains.yaml</code>.
+            Connect host-declared MCP servers with per-member, per-server grants, and trace every invocation.
           </Text>
           <div className="grid md:grid-cols-3 gap-6 relative">
             <div className="hidden md:block absolute top-8 left-[17%] right-[17%] h-px bg-zinc-800" />

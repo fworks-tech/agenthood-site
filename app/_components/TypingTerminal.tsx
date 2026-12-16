@@ -15,7 +15,7 @@ interface TerminalExample {
 
 const EXAMPLES: TerminalExample[] = [
   {
-    command: 'agenthood run the-builder "fix the session timeout bug in auth"',
+    command: 'agenthood run builder "fix the session timeout bug in auth"',
     outputLines: [
       "",
       "✓ fix(auth): resolve session timeout on concurrent logins",
@@ -27,7 +27,7 @@ const EXAMPLES: TerminalExample[] = [
     status: "Done — 3 files changed, tests passing",
   },
   {
-    command: 'agenthood run the-scribe "write a commit message for the current diff"',
+    command: 'agenthood run scribe "write a commit message for the current diff"',
     outputLines: [
       "",
       "✓ feat(auth): add rate limiting to login endpoint",
@@ -39,7 +39,7 @@ const EXAMPLES: TerminalExample[] = [
     status: "Done — commit message ready",
   },
   {
-    command: 'agenthood run the-debugger "diagnose why the CI pipeline is failing"',
+    command: 'agenthood run debugger "diagnose why the CI pipeline is failing"',
     outputLines: [
       "",
       "✓ Root cause: flaky integration test hits real DB",
@@ -51,7 +51,7 @@ const EXAMPLES: TerminalExample[] = [
     status: "Done — 1 root cause, 1 fix suggested",
   },
   {
-    command: 'agenthood run the-reviewer "review the open PR #128"',
+    command: 'agenthood run reviewer "review the open PR #128"',
     outputLines: [
       "",
       "✓ 2 blocking issues, 1 suggestion",
@@ -60,10 +60,10 @@ const EXAMPLES: TerminalExample[] = [
       "  - blocking: secrets logged in auth.ts:88",
       "",
     ],
-    status: "Done — review posted",
+    status: "Done — review ready",
   },
   {
-    command: 'agenthood run the-tester "write tests for the checkout flow"',
+    command: 'agenthood run tester "write tests for the checkout flow"',
     outputLines: [
       "",
       "✓ 12 tests generated, 3 edge cases found",
@@ -75,7 +75,7 @@ const EXAMPLES: TerminalExample[] = [
     status: "Done — 12 tests passing",
   },
   {
-    command: 'agenthood run the-auditor "scan the auth flow for vulnerabilities"',
+    command: 'agenthood run auditor "scan the auth flow for vulnerabilities"',
     outputLines: [
       "",
       "✓ 1 critical, 2 medium findings",
@@ -87,7 +87,7 @@ const EXAMPLES: TerminalExample[] = [
     status: "Done — security report ready",
   },
   {
-    command: 'agenthood run the-architect "plan the notifications feature"',
+    command: 'agenthood run architect "plan the notifications feature"',
     outputLines: [
       "",
       "✓ Spec ready: 4 tasks, 1 ADR drafted",
@@ -99,19 +99,19 @@ const EXAMPLES: TerminalExample[] = [
     status: "Done — spec + ADR written",
   },
   {
-    command: 'agenthood run the-herald "prepare release notes for v4.0.0"',
+    command: 'agenthood run herald "prepare release notes for v4.6.0"',
     outputLines: [
       "",
-      "✓ v4.0.0 — minor bump, 14 commits analyzed",
+      "✓ v4.6.0 — minor bump, 9 commits analyzed",
       "",
-      "  - 3 features, 6 fixes, 5 chores",
-      "  - CHANGELOG.md updated",
+      "  - 1 feature, 1 fix, 7 dependency updates",
+      "  - release-notes.md updated",
       "",
     ],
     status: "Done — release notes drafted",
   },
   {
-    command: 'agenthood run the-warden "scan src/ for code smells"',
+    command: 'agenthood run warden "scan src/ for code smells"',
     outputLines: [
       "",
       "✓ 3 violations found",
@@ -123,7 +123,7 @@ const EXAMPLES: TerminalExample[] = [
     status: "Done — quality report ready",
   },
   {
-    command: 'agenthood run the-doorman "validate the PR before merge"',
+    command: 'agenthood run doorman "validate the PR before merge"',
     outputLines: [
       "",
       "✓ All checks passed",
@@ -135,7 +135,7 @@ const EXAMPLES: TerminalExample[] = [
     status: "Done — cleared to merge",
   },
   {
-    command: 'agenthood run the-librarian "update the README setup steps"',
+    command: 'agenthood run librarian "update the README setup steps"',
     outputLines: [
       "",
       "✓ README.md updated",

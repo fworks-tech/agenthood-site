@@ -13,7 +13,7 @@ Live at **[agenthood.flabs.tech](https://agenthood.flabs.tech)** · [Studio Play
 
 Agenthood is a 20-member AI society — planners, builders, reviewers, auditors, and more — each a portable Markdown skill file, plus a TypeScript runtime that runs them autonomously across your whole software lifecycle.
 
-**Agenthood 4.5 is out.** Members and workflows are data now: register your own agents at runtime, declare a multi-step chain in `chains.yaml`, and every step keeps the traces, decisions, and provenance records the built-in Society already writes. MCP clients are supported via host-declared `mcpServers` (remote HTTP only on Vercel; stdio is explicitly unsupported in serverless).
+**Agenthood 4.6 is out.** Members and workflows are data now: register your own agents at runtime, declare a multi-step chain in `chains.yaml`, and every step keeps the traces, decisions, and provenance records the built-in Society already writes. Members carry no built-in provider preference: providers are tried in ascending configured `priority` (array order breaks ties), or the sole API key in your environment picks the provider when it identifies exactly one — a shared key such as `OPENCODE_API_KEY` (valid for both OpenCode and OpenCode Go) does not, and an ambiguous setup fails with guidance instead of silently picking one. MCP clients are supported via host-declared `mcpServers` (remote HTTP only on Vercel; stdio is explicitly unsupported in serverless).
 
 Load them into **Claude Code, Copilot, Gemini CLI, Cursor, OpenCode**, or any runtime that supports skill files. Hand them a task, or let them run end to end.
 
@@ -28,14 +28,14 @@ No lock-in. No vendor-specific format. Setup in ~2 minutes. Every decision audit
 - **Delegation chains** — chain agents together: tester → builder → reviewer → doorman
 - **Composable workflows (4.0)** — register custom members and declare multi-step `chains.yaml` workflows
 - **Skill contracts (4.0)** — `allowed-tools` and model/tool/dependency gating decide where a skill may run
-- **Sandboxed scripts (4.0)** — bundled scripts run on pinned runtimes, inside Docker or not at all
+- **Sandboxed scripts (4.0)** — bundled scripts run on pinned runtimes; scripts that require sandboxing run inside Docker or not at all
 - **Autonomous runtime** — `npx agenthood run the-scribe "write a commit message"`
 - **Multi-agent workspaces** — assemble a team, give one instruction, watch them collaborate; human checkpoints included
 - **Decision intelligence** — tamper-evident audit trail with hash-chain provenance
 - **Conventional commit enforcement** — zero tolerance for `fix stuff`
 - **Agenthood Studio** — browser-based playground with multi-agent workspaces
 - **7 LLM providers** — Anthropic, OpenAI, Groq, OpenRouter, Ollama, OpenCode, OpenCode Go
-- **BYOK or zero-setup** — bring your own API key or use the default
+- **BYOK or zero-setup** — bring your own API key and your configured provider order decides, or use Studio with no key at all
 
 ---
 
@@ -82,10 +82,10 @@ npm test          # unit tests (Vitest)
 npm run test:e2e  # end-to-end tests (Playwright)
 ```
 
-| Suite | Count | What it covers |
-|-------|-------|----------------|
-| Unit | 413 | Error hierarchy, SSE parsing, secret redaction, provider routing, tool schemas |
-| E2E | 106 | Config, conversations, playground, responsive layout, companion, error handling |
+| Suite | Runner | What it covers |
+|-------|--------|----------------|
+| Unit | Vitest | Error hierarchy, stream parsing, secret redaction, provider routing, tool schemas |
+| E2E | Playwright | Config, conversations, playground, responsive layout, companion, error handling |
 
 ---
 
