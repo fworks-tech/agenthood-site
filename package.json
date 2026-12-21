@@ -62,7 +62,7 @@
     "@mantine/notifications": "^9.9.1",
     "@mantine/nprogress": "^9.9.1",
     "@mantine/spotlight": "^9.9.1",
-    "@sentry/nextjs": "^11.26.0",
+    "@sentry/nextjs": "^11.28.0",
     "@tabler/icons-react": "^3.57.0",
     "@upstash/ratelimit": "2.2.4",
     "@upstash/redis": "1.41.1",
